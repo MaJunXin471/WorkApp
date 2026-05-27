@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waver的文件共享站</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <h1>🛰️ Waver的文件共享站</h1>
+        <p class="subtitle">局域网文件传输</p>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="upload">
+        <span class="tab-icon">🚀</span> 上传文件
+      </button>
+      <button class="tab-btn" data-tab="download">
+        <span class="tab-icon">☄️</span> 下载文件
+      </button>
+      <button class="tab-btn" data-tab="history">
+        <span class="tab-icon">🕐</span> 历史记录
+      </button>
+    </nav>
+
+    <main class="main">
+      <!-- 上传区 -->
+      <section id="upload-tab" class="tab-panel active">
+        <div class="card">
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-icon">🚀</div>
+            <p class="drop-title">拖放文件到此处上传</p>
+            <p class="drop-hint">
+              或 <span class="link" onclick="document.getElementById('fileInput').click()">点击选择文件</span>
+            </p>
+            <input type="file" id="fileInput" multiple hidden>
+          </div>
+        </div>
+        <div class="upload-results" id="uploadResults"></div>
+      </section>
+
+      <!-- 下载区 -->
+      <section id="download-tab" class="tab-panel">
+        <div class="card">
+          <div class="toolbar">
+            <label class="checkbox-label">
+              <input type="checkbox" id="selectAll">
+              <span>全选</span>
+            </label>
+            <div class="toolbar-btns">
+              <button class="btn btn-success" id="refreshBtn">🔄 刷新</button>
+              <button class="btn btn-primary" id="downloadBtn" disabled>
+                ☄️ 下载选中 (<span id="selectedCount">0</span>)
+              </button>
+            </div>
+          </div>
+          <div class="file-table-wrap">
+            <table class="file-table" id="fileTable">
+              <thead>
+                <tr>
+                  <th class="col-check"></th>
+                  <th class="col-name">文件名</th>
+                  <th class="col-size">大小</th>
+                  <th class="col-time">更新时间</th>
+                </tr>
+              </thead>
+              <tbody id="fileList">
+                <tr class="empty-row">
+                  <td colspan="4">
+                    <div class="empty">暂无共享文件，请将文件放入「共享文件」文件夹</div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 历史记录区 -->
+      <section id="history-tab" class="tab-panel">
+        <div class="card">
+          <div class="toolbar">
+            <span class="toolbar-info" id="historyInfo">共 0 条记录</span>
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="text" class="search-input" id="historySearch" placeholder="搜索上传人姓名...">
+            </div>
+            <button class="btn btn-danger" id="clearHistoryBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="9"/><path d="M12 3c0 5-4 9-9 9"/><path d="M12 21c0-5 4-9 9-9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>清空记录</button>
+          </div>
+          <div class="history-list" id="historyList">
+            <div class="empty">暂无历史记录</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 上传弹窗 -->
+    <div class="modal-overlay" id="uploadModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>✍️ 填写上传信息</h3>
+        </div>
+        <div class="modal-body">
+          <label for="usernameInput">上传人姓名</label>
+          <input type="text" id="usernameInput" placeholder="请输入您的姓名" autofocus>
+          <p class="modal-hint">文件将保存到：<code>上传文件/姓名_YYYY_MM_DD_HHMMSS/</code></p>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" id="modalCancel">取消</button>
+          <button class="btn btn-primary" id="modalConfirm">确认上传</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>文件共享站 · 局域网传输工具</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# 数据文件（不上传）
+上传文件/
+共享文件/
+*.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log
